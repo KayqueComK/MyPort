@@ -31,7 +31,7 @@ export default function Home() {
             mouseInteraction={false}
             spinSpeed={1.5}
             spinRotation={-0.5}
-            pixelFilter={1200}
+            pixelFilter={0}
             color1="#0057FF"
             color2="#0057FF"
             color3="#1d1d1cff"
