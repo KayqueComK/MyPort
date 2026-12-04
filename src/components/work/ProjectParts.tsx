@@ -1,7 +1,3 @@
-"use client";
-
-import Link from "next/link";
-import Image from "next/image";
 import { ExportSquare, Code, DirectRight, Key } from "iconsax-react";
 import { useLanguage } from "@/context/LanguageContext";
 import type { Project } from "@/data/projects";
@@ -20,12 +16,15 @@ export function ProjectImage({ project, compact }: Props) {
         compact ? "rounded-xl" : "rounded-2xl"
       }`}
     >
-      <Image
+      <img
         src={project.image}
         alt={project.title}
-        fill
-        sizes={compact ? "100vw" : "(min-width: 768px) 480px, 100vw"}
-        className="object-cover"
+        width={960}
+        height={540}
+        // No desktop a imagem do projeto ativo está no topo da tela; no mobile só aparece ao expandir
+        loading={compact ? "lazy" : "eager"}
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover"
       />
     </div>
   );
@@ -41,7 +40,7 @@ export function ProblemBox({ project, compact }: Props) {
           : "rounded-xl p-3.5 bg-blue-50/60 border border-blue-200/60 flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed text-[var(--foreground)] shadow-xs"
       }
     >
-      <DirectRight
+      <DirectRight color="currentColor"
         size={compact ? "16" : "18"}
         variant="Bold"
         className="text-[var(--primary)] shrink-0 mt-0.5"
@@ -57,8 +56,9 @@ export function ProblemBox({ project, compact }: Props) {
 }
 
 export function TagList({ project, compact }: Props) {
+  const { t } = useLanguage();
   return (
-    <ul className={`flex flex-wrap gap-1.5 ${compact ? "" : "pt-1"}`} aria-label="Tecnologias">
+    <ul className={`flex flex-wrap gap-1.5 ${compact ? "" : "pt-1"}`} aria-label={t("work.tagsLabel")}>
       {project.tags.map((tag) => (
         <li
           key={tag}
@@ -86,7 +86,7 @@ export function DemoCredentials({ project, compact }: Props) {
           : "rounded-xl p-3 bg-amber-50/70 border border-amber-200/80 text-amber-950 flex items-start gap-2.5 text-xs shadow-2xs"
       }
     >
-      <Key
+      <Key color="currentColor"
         size={compact ? "16" : "18"}
         variant="Bold"
         className="text-amber-600 shrink-0 mt-0.5"
@@ -105,7 +105,7 @@ export function ActionButtons({ project, compact }: Props) {
   const { t } = useLanguage();
   return (
     <div className={`flex items-center gap-3 ${compact ? "pt-1" : "pt-2"}`}>
-      <Link
+      <a
         href={project.link}
         target="_blank"
         rel="noopener noreferrer"
@@ -116,10 +116,10 @@ export function ActionButtons({ project, compact }: Props) {
         }
       >
         <span>{t("work.liveProjectBtn")}</span>
-        <ExportSquare size={compact ? "14" : "15"} variant="Bold" aria-hidden />
-      </Link>
+        <ExportSquare color="currentColor" size={compact ? "14" : "15"} variant="Bold" aria-hidden />
+      </a>
       {project.github && (
-        <Link
+        <a
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
@@ -130,8 +130,8 @@ export function ActionButtons({ project, compact }: Props) {
           }
         >
           <span>{compact ? t("work.codeShortBtn") : t("work.viewCodeBtn")}</span>
-          <Code size={compact ? "14" : "16"} variant="Bold" aria-hidden />
-        </Link>
+          <Code color="currentColor" size={compact ? "14" : "16"} variant="Bold" aria-hidden />
+        </a>
       )}
     </div>
   );
