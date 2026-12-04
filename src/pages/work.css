@@ -13,22 +13,12 @@
 }
 
 /* ── LEFT PANEL ── */
+/* Sem altura fixa nem rolagem interna: o card aparece inteiro e quem rola é a página */
 .work-left-panel {
   display: flex;
   align-items: flex-start;
   justify-content: center;
   padding: 8.5rem 2.5rem 3rem;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  will-change: transform;
-}
-
-.work-left-panel::-webkit-scrollbar {
-  display: none;
 }
 
 /* Description card */
