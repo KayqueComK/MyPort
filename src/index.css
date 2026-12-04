@@ -65,6 +65,15 @@ html, body {
   z-index: 9998;
 }
 
+/* Cursor branco sobre o fundo azul da home */
+.cursor-dot[data-light] {
+  background-color: #ffffff;
+}
+
+.cursor-outline[data-light] {
+  border-color: #ffffff;
+}
+
 /* Vinheta sobre a página */
 .noise {
   position: fixed;

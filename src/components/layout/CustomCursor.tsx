@@ -1,13 +1,19 @@
 import { useEffect, useState } from "react";
 import { m, useMotionValue, useSpring } from "framer-motion";
+import { useLocation } from "react-router-dom";
 
 const OUTLINE_SPRING = { damping: 28, stiffness: 500, mass: 0.15 };
 const DOT_SPRING = { damping: 40, stiffness: 1000 };
 const HOVER_TRANSITION = { duration: 0.15 };
+// Na home o fundo é azul, então o cursor fica branco para continuar visível
+const PRIMARY_RGB = "0, 87, 255";
+const LIGHT_RGB = "255, 255, 255";
 
 export default function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
+  const isLight = useLocation().pathname === "/";
+  const rgb = isLight ? LIGHT_RGB : PRIMARY_RGB;
 
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
@@ -48,17 +54,19 @@ export default function CustomCursor() {
     <>
       <m.div
         className="cursor-dot hidden md:block"
+        data-light={isLight || undefined}
         style={{ x: dotX, y: dotY, translateX: "-50%", translateY: "-50%" }}
         animate={{ scale: isHovering ? 0 : 1 }}
         transition={HOVER_TRANSITION}
       />
       <m.div
         className="cursor-outline hidden md:block"
+        data-light={isLight || undefined}
         style={{ x: outlineX, y: outlineY, translateX: "-50%", translateY: "-50%" }}
         animate={{
           scale: isHovering ? 1.5 : 1,
           opacity: isHovering ? 0.2 : 1,
-          backgroundColor: isHovering ? "rgba(0, 87, 255, 1)" : "rgba(0, 87, 255, 0)",
+          backgroundColor: `rgba(${rgb}, ${isHovering ? 1 : 0})`,
         }}
         transition={HOVER_TRANSITION}
       />
