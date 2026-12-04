@@ -1,0 +1,217 @@
+/* ═══════════════════════════════════════════════
+   Work Page — inspired by itssharl.ee/work
+   Adapted to the portfolio's off-white + blue palette
+   ═══════════════════════════════════════════════ */
+
+/* ── Page grid: left description | right list ── */
+.work-page {
+  display: grid;
+  /* minmax(0, ...) impede que conteúdo largo estique a coluna além da tela */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ── LEFT PANEL ── */
+.work-left-panel {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8.5rem 2.5rem 3rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  will-change: transform;
+}
+
+.work-left-panel::-webkit-scrollbar {
+  display: none;
+}
+
+/* Description card */
+.work-description-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 480px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 87, 255, 0.15);
+  border-radius: 22px;
+  padding: 2rem 1.8rem;
+  box-shadow: 0 16px 40px -12px rgba(0, 87, 255, 0.08), 0 2px 6px rgba(0, 0, 0, 0.02);
+  will-change: opacity, transform;
+}
+
+/* ── RIGHT PANEL ── */
+.work-right-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 8.5rem 3rem 3rem;
+  border-left: 1px solid rgba(0, 87, 255, 0.1);
+  min-height: 100vh;
+}
+
+/* Header row: "Work" + count */
+.work-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--primary);
+}
+
+.work-title {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+
+.work-count {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--foreground);
+  opacity: 0.45;
+}
+
+/* ── Project list ── */
+.work-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.work-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1.3rem 0;
+  border: 0;
+  border-bottom: 1px solid rgba(27, 27, 27, 0.12);
+  background: none;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  color: var(--foreground);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+  will-change: opacity, transform;
+}
+
+.work-list-item:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.work-list-item-left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.work-list-arrow {
+  display: inline-block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.work-list-name {
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: transform 0.2s ease;
+}
+
+.work-list-category {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  opacity: 0.5;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+/* ── Hover / Active states ── */
+.work-list-item.is-active {
+  color: var(--foreground);
+}
+
+.work-list-item.is-active .work-list-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.work-list-item.is-active .work-list-name {
+  transform: translateX(4px);
+}
+
+.work-list-item.is-active .work-list-category {
+  opacity: 1;
+}
+
+/* ── Footer ── */
+.work-footer {
+  margin-top: 3rem;
+  font-size: 0.75rem;
+  text-align: center;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--foreground);
+  opacity: 0.3;
+}
+
+/* ═══════════════════════════════════
+   RESPONSIVE — stack on smaller screens
+   ═══════════════════════════════════ */
+@media (max-width: 768px) {
+  .work-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work-left-panel {
+    display: none;
+  }
+
+  .work-right-panel {
+    border-left: none;
+    padding: 6rem 1.5rem 2rem;
+  }
+
+  .work-title {
+    font-size: 2.8rem;
+  }
+
+  .work-list-item {
+    padding: 1rem 0;
+    gap: 0.75rem;
+  }
+
+  /* Nome + selo + categoria não cabem numa linha de celular: a categoria quebra */
+  .work-list-item-left {
+    min-width: 0;
+  }
+
+  .work-list-category {
+    white-space: normal;
+    text-align: right;
+  }
+
+  .work-list-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
