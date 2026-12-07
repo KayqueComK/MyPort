@@ -42,7 +42,7 @@ const translations = {
       greeting: "Olá, eu sou o",
       nameHighlight: "Kayque Alberto",
       introRest:
-        ", tenho 21 anos e atualmente moro em Minas Gerais e sou apaixonado por Tecnologia.",
+        ", tenho 22 anos e atualmente moro em Minas Gerais e sou apaixonado por Tecnologia.",
       p1: "Estudo Sistemas de Informação na UNIVALE no meu dia a dia, escrevo consultas em SQL Server e valido a consistência de dados, além de fazer a ponte entre clientes e o time de desenvolvimento.",
       p2: "Meu projeto mais completo é o Financely, uma plataforma de gestão financeira com autenticação, banco de dados com Prisma, gráficos, cotações de mercado e exportação de relatórios. Também tenho um estudo de CRUD com APIs REST em Node.js, um dashboard Kanban com Pomodoro e este portfólio, onde exploro shaders e modelagem 3D na web.",
       p3: "Meu objetivo é atuar como desenvolvedor júnior, construindo sistemas bem estruturados, testados e documentados, que tornem o dia a dia das pessoas mais simples.",
@@ -161,7 +161,7 @@ const translations = {
       greeting: "Hello, I'm",
       nameHighlight: "Kayque Alberto",
       introRest:
-        ", I'm 21 years old, I currently live in Minas Gerais (Brazil), and I'm passionate about technology.",
+        ", I'm 22 years old, I currently live in Minas Gerais (Brazil), and I'm passionate about technology.",
       p1: "I study Information Systems at UNIVALE. Day to day, I write SQL Server queries and validate data consistency, and I bridge the gap between clients and the development team.",
       p2: "My most comprehensive project is Financely, a financial management platform with user authentication, a Prisma-backed database, interactive charts, market quotes, and report exports. I also have a REST API CRUD study in Node.js, a Kanban dashboard with Pomodoro, and this portfolio, where I explore web shaders and 3D modeling.",
       p3: "My goal is to work as a junior developer, building well-structured, tested, and documented software that simplifies people's everyday lives.",
