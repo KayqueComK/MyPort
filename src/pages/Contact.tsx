@@ -57,7 +57,7 @@ export default function Contact() {
   }, [copied, resetCopy]);
 
   return (
-    <div className="flex-1 flex flex-col justify-center items-center px-4 sm:px-6 md:px-12 lg:px-20 pt-16 md:pt-20 pb-4 md:pb-6 text-center">
+    <div className="flex-1 flex flex-col justify-center items-center px-4 sm:px-6 md:px-12 lg:px-20 pt-28 md:pt-20 pb-4 md:pb-6 text-center">
       <m.div
         variants={containerVariants}
         initial="hidden"

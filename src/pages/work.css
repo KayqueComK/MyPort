@@ -167,7 +167,9 @@
 /* ═══════════════════════════════════
    RESPONSIVE — stack on smaller screens
    ═══════════════════════════════════ */
-@media (max-width: 768px) {
+/* Uma coluna até 1023px: termina onde começa o `lg:` do Tailwind usado no Work.tsx
+   (se as duas regras se sobrepõem, os detalhes do projeto somem nos dois layouts) */
+@media (max-width: 1023.98px) {
   .work-page {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -203,5 +205,12 @@
   .work-list-arrow {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+/* Tablet: o cabeçalho ganha o espaçamento `md:` (termina em ~110px), então o título desce junto */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .work-right-panel {
+    padding: 8.5rem 2.5rem 2.5rem;
   }
 }

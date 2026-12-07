@@ -129,7 +129,7 @@ export default function Work() {
                       <span className="work-list-name flex items-center gap-2">
                         {project.title}
                         {project.featured && (
-                          <span className="md:hidden inline-flex items-center gap-1 text-[9px] px-2 py-0.5 rounded-full bg-[var(--primary)] text-white font-bold uppercase tracking-wider">
+                          <span className="lg:hidden inline-flex items-center gap-1 text-[9px] px-2 py-0.5 rounded-full bg-[var(--primary)] text-white font-bold uppercase tracking-wider">
                             <Flash color="currentColor" size="10" variant="Bold" className="text-white" aria-hidden />
                             <span>{t("work.featuredBadge")}</span>
                           </span>
@@ -139,7 +139,7 @@ export default function Work() {
                     <span className="flex items-center gap-2">
                       <span className="work-list-category">{project.category}</span>
                       <span
-                        className="md:hidden flex items-center justify-center w-6 h-6 rounded-full bg-neutral-200/50 text-[var(--foreground)] ml-1"
+                        className="lg:hidden flex items-center justify-center w-6 h-6 rounded-full bg-neutral-200/50 text-[var(--foreground)] ml-1"
                         aria-hidden
                       >
                         {isMobileExpanded ? (
@@ -161,7 +161,7 @@ export default function Work() {
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.25 }}
-                      className="md:hidden pb-5 pt-2 px-3.5 space-y-3.5 overflow-hidden text-sm rounded-2xl bg-white/70 border border-[rgba(0,87,255,0.12)] my-2"
+                      className="lg:hidden pb-5 pt-2 px-3.5 space-y-3.5 overflow-hidden text-sm rounded-2xl bg-white/70 border border-[rgba(0,87,255,0.12)] my-2"
                     >
                       <ProjectImage project={project} compact />
                       <ProblemBox project={project} compact />

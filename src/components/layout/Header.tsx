@@ -48,10 +48,11 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setIsMenuOpen(true)}
-            className="hover:scale-110 transition-transform"
+            // Mesmo fundo escuro do logo, para o ícone branco aparecer também nas páginas claras
+            className="p-1.5 rounded-xl bg-black/25 backdrop-blur-xl backdrop-saturate-150 border border-white/15 shadow-[0_8px_32px_0_rgba(0,0,0,0.37),inset_0_1px_1px_0_rgba(255,255,255,0.2)] hover:bg-black/35 hover:border-white/25 hover:scale-110 transition-[transform,background-color,border-color]"
             aria-label={t("header.menuOpen")}
           >
-            <HambergerMenu color="currentColor" size="32" variant="Bulk" className="text-white" />
+            <HambergerMenu color="currentColor" size="28" variant="Bulk" className="text-white" />
           </button>
         </div>
       </header>
