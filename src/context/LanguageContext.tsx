@@ -78,6 +78,14 @@ const translations = {
           description:
             "Plataforma completa de gestão financeira desenvolvida com arquitetura robusta. Conta com autenticação de usuários, modelagem relacional via Prisma, gráficos analíticos interativos e containerização com Docker.",
         },
+        imobgest: {
+          title: "ImobGest - Gestão de Imóveis",
+          category: "Full Stack / Imobiliário",
+          problem:
+            "Substitui planilhas soltas e documentos separados ao centralizar imóveis, locações e pagamentos de aluguel para administradores e inquilinos.",
+          description:
+            "Plataforma de gestão de imóveis e locações com dois perfis de acesso: o administrador tem dashboard e cadastros completos, e o inquilino acompanha seus contratos e vencimentos. As permissões ficam protegidas no próprio banco com Row Level Security do Supabase.",
+        },
         voxclamantis: {
           title: "Vox Clamantis - Teologia & Tradição Católica",
           category: "Web & Conteúdo Teológico",
@@ -224,6 +232,14 @@ const translations = {
             "Solves the lack of budget control by centralizing cash flow, monthly budgets, and smart real-time reports.",
           description:
             "Complete financial management platform built with robust architecture. Features user authentication, Prisma relational modeling, interactive charts, and Docker containerization.",
+        },
+        imobgest: {
+          title: "ImobGest - Property Management",
+          category: "Full Stack / Real Estate",
+          problem:
+            "Replaces scattered spreadsheets and separate documents by centralizing properties, leases, and rent payments for administrators and tenants.",
+          description:
+            "Property and lease management platform with two access roles: administrators get a dashboard and full record management, while tenants follow their contracts and due dates. Permissions are enforced in the database itself with Supabase Row Level Security.",
         },
         voxclamantis: {
           title: "Vox Clamantis - Theology & Catholic Tradition",

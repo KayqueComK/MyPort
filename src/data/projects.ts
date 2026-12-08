@@ -34,6 +34,14 @@ export const projects: ProjectData[] = [
     image: "/projects/financely.webp",
   },
   {
+    id: "imobgest",
+    featured: false,
+    tags: ["React", "Vite", "JavaScript", "Tailwind CSS", "Supabase", "PostgreSQL", "React Query"],
+    link: "https://imob-gest.vercel.app/",
+    github: "https://github.com/KayqueComK/ImobGest",
+    image: "/projects/imobgest.webp",
+  },
+  {
     id: "voxclamantis",
     featured: false,
     tags: ["TypeScript", "Vite", "Supabase", "GSAP", "HTML5 & CSS", "Markdown"],
