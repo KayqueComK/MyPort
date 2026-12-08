@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import { contentDelayAfterSplash } from "@/lib/splash";
 import { fadeUpItem, staggerContainer } from "@/lib/motion";
+import RevealText from "@/components/ui/RevealText";
 
 // Fundo WebGL carregado sob demanda para não bloquear a renderização inicial
 const Balatro = lazy(() => import("@/components/canvas/Balatro"));
@@ -49,9 +50,9 @@ export default function Home() {
             <m.p variants={itemVariants} className="text-sm sm:text-base md:text-xl lg:text-2xl font-bold tracking-tight text-white font-lulo">
               {t("home.greeting")}
             </m.p>
-            <m.h1 variants={itemVariants} className="text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-6xl font-bold tracking-tight text-white font-lulo leading-tight">
-              <span>Kayque Alberto</span>
-            </m.h1>
+            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-6xl font-bold tracking-tight text-white font-lulo leading-tight">
+              <RevealText text="Kayque Alberto" stagger={0.1} />
+            </h1>
             <m.p variants={itemVariants} className="flex flex-wrap justify-center items-baseline gap-x-2.5 gap-y-1.5 text-sm sm:text-base md:text-xl lg:text-2xl font-bold tracking-tight mt-1 md:mt-2 text-white font-lulo leading-snug">
               <span>{t("home.welcome")}</span>
               <Link

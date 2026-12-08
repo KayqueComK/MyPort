@@ -8,6 +8,7 @@ import { CONTACT_EMAIL, GITHUB_USERNAME, SOCIAL_LINKS } from "@/lib/site";
 import { usePageTitle } from "@/lib/use-page-title";
 import { useGitHubContributions } from "@/lib/github-contributions";
 import type { ContributionSkylineLabels } from "@/components/ui/ContributionSkyline";
+import RevealText from "@/components/ui/RevealText";
 
 // O gráfico é o maior componente do site: só é baixado quando esta página abre
 const ContributionSkyline = lazy(() => import("@/components/ui/ContributionSkyline"));
@@ -83,12 +84,9 @@ export default function Contact() {
           <span>{t("contact.status")}</span>
         </m.div>
 
-        <m.h1
-          variants={itemVariants}
-          className="text-3xl sm:text-4xl md:text-5xl font-black mb-1.5 tracking-tighter text-[var(--foreground)]"
-        >
-          {t("contact.title")}
-        </m.h1>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black mb-1.5 tracking-tighter text-[var(--foreground)]">
+          <RevealText text={t("contact.title")} />
+        </h1>
 
         <m.p
           variants={itemVariants}

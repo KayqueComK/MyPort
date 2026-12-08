@@ -25,6 +25,8 @@ export default function LanguageScramble() {
     previous.current = language;
 
     cleanup.current?.();
+    // Com "reduzir movimento" o texto só troca, sem as letras piscando
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {

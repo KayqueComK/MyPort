@@ -84,6 +84,16 @@ html, body {
   box-shadow: 0 8px 32px 0 rgb(0 0 0 / 0.37), inset 0 1px 1px 0 rgb(255 255 255 / 0.2);
 }
 
+/* Cortina azul da troca de página (PageTransition.tsx) */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background-color: var(--primary);
+  pointer-events: none;
+  will-change: transform;
+}
+
 /* Vinheta sobre a página */
 .vignette {
   position: fixed;

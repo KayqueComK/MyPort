@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { m, AnimatePresence, type Variants } from "framer-motion";
 import { Link } from "react-router-dom";
 import "./work.css";
@@ -15,6 +15,8 @@ import {
   DemoCredentials,
   ActionButtons,
 } from "@/components/work/ProjectParts";
+import RevealText from "@/components/ui/RevealText";
+import CursorPreview from "@/components/work/CursorPreview";
 
 /* ── Variantes do Framer Motion ── */
 const containerVariants = staggerContainer(0.05, 0.05);
@@ -39,6 +41,7 @@ export default function Work() {
   usePageTitle(t("work.pageTitle"));
 
   const activeProject = localizeProject(projects[selectedIndex], t);
+  const listRef = useRef<HTMLUListElement>(null);
 
   const toggleMobileExpand = (index: number) => {
     setExpandedMobileIndex((prev) => (prev === index ? null : index));
@@ -55,11 +58,13 @@ export default function Work() {
         animate="visible"
       >
         <m.div variants={itemVariants} className="work-header">
-          <h1 className="work-title">{t("work.title")}</h1>
+          <h1 className="work-title">
+            <RevealText text={t("work.title")} />
+          </h1>
           <span className="work-count">{projects.length}</span>
         </m.div>
 
-        <ul className="work-list">
+        <ul ref={listRef} className="work-list">
           {projects.map((rawProject, i) => {
             const project = localizeProject(rawProject, t);
             const isSelected = selectedIndex === i;
@@ -207,6 +212,8 @@ export default function Work() {
           </m.div>
         </AnimatePresence>
       </div>
+
+      <CursorPreview listRef={listRef} projects={projects} activeId={activeProject.id} />
     </div>
   );
 }
