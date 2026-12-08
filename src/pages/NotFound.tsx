@@ -15,7 +15,7 @@ export default function NotFound() {
         <p className="text-lg sm:text-xl font-light opacity-85 mb-10">{t("notFound.description")}</p>
         <Link
           to="/"
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--primary)] text-white text-sm font-semibold shadow-md hover:bg-[#0047d4] transition-colors"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary text-white text-sm font-semibold shadow-md hover:bg-primary-hover transition-colors"
         >
           {t("notFound.backHome")}
         </Link>

@@ -10,14 +10,14 @@ const STYLES = {
   dark: {
     wrapper: "bg-black/30 backdrop-blur-md border-white/15 shadow-sm",
     separator: "text-white/30",
-    active: "text-white font-extrabold underline underline-offset-4 decoration-[var(--primary)]",
+    active: "text-white font-extrabold underline underline-offset-4 decoration-primary",
     inactive: "text-white/40 hover:text-white/80",
   },
   /** Dentro do menu aberto, sobre o fundo claro. */
   light: {
     wrapper: "bg-neutral-200/60 border-[rgba(27,27,27,0.1)]",
     separator: "opacity-30",
-    active: "text-[var(--primary)] font-extrabold underline underline-offset-4",
+    active: "text-primary font-extrabold underline underline-offset-4",
     inactive: "text-[var(--foreground)] opacity-50 hover:opacity-100",
   },
 };

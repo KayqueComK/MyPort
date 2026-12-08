@@ -21,9 +21,9 @@ export default defineConfig([
     },
   },
   {
-    // Arquivos que precisam exportar algo além de componentes (rotas, hook do
-    // idioma, utilitários do gráfico). A regra só afeta o recarregamento em dev.
-    files: ["src/router.tsx", "src/context/LanguageContext.tsx", "src/components/ui/contribution-skyline.tsx"],
+    // Arquivos que precisam exportar algo além de componentes (rotas e hook do
+    // idioma). A regra só afeta o recarregamento em dev.
+    files: ["src/router.tsx", "src/context/LanguageContext.tsx"],
     rules: {
       "react-refresh/only-export-components": "off",
     },

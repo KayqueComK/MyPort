@@ -24,7 +24,7 @@ export default function Home() {
   return (
     <>
       {/* Fundo azul sólido aparece na hora; o shader entra por cima quando carrega */}
-      <div className="fixed inset-0 z-0 pointer-events-none bg-[#0057FF]">
+      <div className="fixed inset-0 z-0 pointer-events-none bg-primary">
         <Suspense fallback={null}>
           <Balatro
             isRotate
@@ -75,21 +75,21 @@ export default function Home() {
           <div className="flex flex-col gap-2 md:gap-2.5 pointer-events-auto items-center">
             <m.div variants={itemVariants}>
               <Link to="/work" className="group inline-flex items-center gap-2 text-sm sm:text-base font-medium text-white hover:opacity-80 transition-opacity">
-                <span className="group-hover:translate-x-2 transition-transform">→</span> {t("home.viewProjects")}
+                <span className="group-hover:translate-x-2 transition-transform" aria-hidden>→</span> {t("home.viewProjects")}
               </Link>
             </m.div>
             <m.div variants={itemVariants}>
               <Link to="/about" className="group inline-flex items-center gap-2 text-sm sm:text-base font-medium text-white hover:opacity-80 transition-opacity">
-                <span className="group-hover:translate-x-2 transition-transform">→</span> {t("home.aboutMe")}
+                <span className="group-hover:translate-x-2 transition-transform" aria-hidden>→</span> {t("home.aboutMe")}
               </Link>
             </m.div>
             <m.div variants={itemVariants} className="mt-1.5">
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-white text-[#0057FF] text-sm sm:text-base font-semibold shadow-xl shadow-black/20 hover:shadow-2xl hover:bg-white/95 hover:scale-105 active:scale-95 transition-all duration-300 drop-shadow-none"
+                className="group inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-white text-primary text-sm sm:text-base font-semibold shadow-xl shadow-black/20 hover:shadow-2xl hover:bg-white/95 hover:scale-105 active:scale-95 transition-all duration-300 drop-shadow-none"
               >
                 <span>{t("home.contactMe")}</span>
-                <span className="group-hover:translate-x-1.5 transition-transform duration-300">→</span>
+                <span className="group-hover:translate-x-1.5 transition-transform duration-300" aria-hidden>→</span>
               </Link>
             </m.div>
           </div>

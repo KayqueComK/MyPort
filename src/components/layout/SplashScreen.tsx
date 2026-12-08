@@ -62,7 +62,7 @@ export default function SplashScreen() {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 1 }}
-              className="text-sm font-medium tracking-widest text-[var(--primary)] uppercase"
+              className="text-sm font-medium tracking-widest text-primary uppercase"
             >
               {t("splash.loading")}
             </m.div>

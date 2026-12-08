@@ -16,7 +16,7 @@ import {
   ActionButtons,
 } from "@/components/work/ProjectParts";
 
-/* ── Framer Motion variants ── */
+/* ── Variantes do Framer Motion ── */
 const containerVariants = staggerContainer(0.05, 0.05);
 const itemVariants = fadeUpItem(20, 0.35);
 
@@ -47,7 +47,7 @@ export default function Work() {
 
   return (
     <div className="work-page">
-      {/* ── Right Panel: Project List ── */}
+      {/* ── Painel direito: lista de projetos ── */}
       <m.div
         className="work-right-panel"
         variants={containerVariants}
@@ -85,13 +85,13 @@ export default function Work() {
                     onClick={() => toggleMobileExpand(i)}
                   >
                     <span className="work-list-item-left">
-                      <span className="work-list-arrow text-[var(--primary)]" aria-hidden>
+                      <span className="work-list-arrow text-primary" aria-hidden>
                         <ArrowRight2 color="currentColor" size="18" variant="Bold" />
                       </span>
                       <span className="work-list-name flex items-center gap-2">
                         {project.title}
                         {project.featured && (
-                          <span className="lg:hidden inline-flex items-center gap-1 text-[9px] px-2 py-0.5 rounded-full bg-[var(--primary)] text-white font-bold uppercase tracking-wider">
+                          <span className="lg:hidden inline-flex items-center gap-1 text-[9px] px-2 py-0.5 rounded-full bg-primary text-white font-bold uppercase tracking-wider">
                             <Flash color="currentColor" size="10" variant="Bold" className="text-white" aria-hidden />
                             <span>{t("work.featuredBadge")}</span>
                           </span>
@@ -114,7 +114,7 @@ export default function Work() {
                   </button>
                 </h2>
 
-                {/* Mobile Expandable Details */}
+                {/* Detalhes expansíveis (celular) */}
                 <AnimatePresence>
                   {isMobileExpanded && (
                     <m.div
@@ -123,7 +123,7 @@ export default function Work() {
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.25 }}
-                      className="lg:hidden pb-5 pt-2 px-3.5 space-y-3.5 overflow-hidden text-sm rounded-2xl bg-white/70 border border-[rgba(0,87,255,0.12)] my-2"
+                      className="lg:hidden pb-5 pt-2 px-3.5 space-y-3.5 overflow-hidden text-sm rounded-2xl bg-white/70 border border-primary/12 my-2"
                     >
                       <ProjectImage project={project} compact />
                       <ProblemBox project={project} compact />
@@ -141,7 +141,7 @@ export default function Work() {
           })}
         </ul>
 
-        {/* Contact CTA & Footer */}
+        {/* Chamada para contato e rodapé */}
         <m.div
           variants={itemVariants}
           className="mt-12 pt-8 border-t border-[rgba(27,27,27,0.1)] flex flex-col items-center gap-4"
@@ -149,7 +149,7 @@ export default function Work() {
           <p className="text-sm font-medium opacity-70 text-center">{t("work.ctaQuestion")}</p>
           <Link
             to="/contact"
-            className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-[var(--primary)] text-white text-base md:text-lg font-semibold shadow-lg shadow-[#0057FF]/25 hover:shadow-xl hover:shadow-[#0057FF]/40 hover:scale-105 active:scale-95 transition-all duration-300"
+            className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-primary text-white text-base md:text-lg font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/40 hover:scale-105 active:scale-95 transition-all duration-300"
           >
             <span>{t("work.contactBtn")}</span>
             <span
@@ -164,7 +164,7 @@ export default function Work() {
           </p>
         </m.div>
       </m.div>
-      {/* ── Left Panel: Description (Desktop) ──
+      {/* ── Painel esquerdo: descrição (desktop) ──
           Vem depois da lista no HTML para o <h1> ser o primeiro título; o CSS o põe na coluna da esquerda */}
       <div className="work-left-panel">
         <AnimatePresence mode="wait">
@@ -176,13 +176,13 @@ export default function Work() {
             exit="exit"
             className="work-description-card"
           >
-            {/* Header: Category & Badge */}
+            {/* Topo do card: categoria e selo */}
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[11px] font-bold tracking-widest uppercase text-[var(--primary)] bg-blue-50/80 px-3 py-1 rounded-full border border-blue-200/50">
+              <span className="text-[11px] font-bold tracking-widest uppercase text-primary bg-blue-50/80 px-3 py-1 rounded-full border border-blue-200/50">
                 {activeProject.category}
               </span>
               {activeProject.featured && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-blue-600 to-[#0057FF] text-white rounded-full shadow-sm shadow-blue-500/30">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-blue-600 to-primary text-white rounded-full shadow-sm shadow-blue-500/30">
                   <Flash color="currentColor" size="12" variant="Bold" className="text-white" aria-hidden />
                   <span>{t("work.featuredBadge")}</span>
                 </span>

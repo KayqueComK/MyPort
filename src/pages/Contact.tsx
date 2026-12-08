@@ -7,10 +7,10 @@ import { fadeUpItem, staggerContainer } from "@/lib/motion";
 import { CONTACT_EMAIL, GITHUB_USERNAME, SOCIAL_LINKS } from "@/lib/site";
 import { usePageTitle } from "@/lib/use-page-title";
 import { useGitHubContributions } from "@/lib/github-contributions";
-import type { ContributionSkylineLabels } from "@/components/ui/contribution-skyline";
+import type { ContributionSkylineLabels } from "@/components/ui/ContributionSkyline";
 
 // O gráfico é o maior componente do site: só é baixado quando esta página abre
-const ContributionSkyline = lazy(() => import("@/components/ui/contribution-skyline"));
+const ContributionSkyline = lazy(() => import("@/components/ui/ContributionSkyline"));
 
 const SKYLINE_LABEL_KEYS = [
   "inLastYear",
@@ -104,7 +104,7 @@ export default function Contact() {
         >
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="text-lg sm:text-2xl md:text-3xl font-bold border-b-2 border-[var(--primary)] pb-0.5 hover:text-[var(--primary)] hover:border-transparent transition-all break-all max-w-full px-2"
+            className="text-lg sm:text-2xl md:text-3xl font-bold border-b-2 border-primary pb-0.5 hover:text-primary hover:border-transparent transition-all break-all max-w-full px-2"
           >
             {CONTACT_EMAIL}
           </a>
@@ -112,14 +112,14 @@ export default function Contact() {
             <button
               type="button"
               onClick={() => copyEmail.mutate()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[rgba(27,27,27,0.15)] text-xs font-semibold hover:border-[var(--primary)] hover:text-[var(--primary)] transition-all cursor-pointer bg-white/60 shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[rgba(27,27,27,0.15)] text-xs font-semibold hover:border-primary hover:text-primary transition-all cursor-pointer bg-white/60 shadow-sm"
             >
               <span>{copied ? t("contact.copiedEmailBtn") : t("contact.copyEmailBtn")}</span>
             </button>
             <a
               href="/curriculo-kayque-alberto.pdf"
               download={t("contact.cvFileName")}
-              className="group inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-[var(--primary)] text-white text-xs sm:text-sm font-semibold shadow-md shadow-[#0057FF]/25 hover:shadow-lg hover:shadow-[#0057FF]/40 hover:scale-105 active:scale-95 transition-all duration-300"
+              className="group inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-primary text-white text-xs sm:text-sm font-semibold shadow-md shadow-primary/25 hover:shadow-lg hover:shadow-primary/40 hover:scale-105 active:scale-95 transition-all duration-300"
             >
               <span>{t("contact.downloadCvBtn")}</span>
             </a>
@@ -137,7 +137,7 @@ export default function Contact() {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[var(--primary)] transition-colors"
+              className="hover:text-primary transition-colors"
             >
               {label}
             </a>
@@ -165,9 +165,9 @@ export default function Contact() {
               href={SOCIAL_LINKS.github.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[11px] font-semibold text-[var(--foreground)]/65 hover:text-[var(--primary)] transition-colors"
+              className="text-[11px] font-semibold text-[var(--foreground)]/65 hover:text-primary transition-colors"
             >
-              @{GITHUB_USERNAME} ↗
+              @{GITHUB_USERNAME} <span aria-hidden>↗</span>
             </a>
           </div>
           {/* Reserva a altura do gráfico enquanto ele e os dados carregam, para a página não pular */}
@@ -196,7 +196,7 @@ export default function Contact() {
                     href={SOCIAL_LINKS.github.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-[var(--primary)] underline underline-offset-4"
+                    className="font-semibold text-primary underline underline-offset-4"
                   >
                     {t("contact.githubUnavailableLink")}
                   </a>

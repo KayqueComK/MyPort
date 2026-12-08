@@ -5,7 +5,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { LanguageProvider } from "@/context/LanguageContext";
 import Header from "./Header";
-import NoiseOverlay from "./NoiseOverlay";
+import Vignette from "./Vignette";
 import CustomCursor from "./CustomCursor";
 import SplashScreen from "./SplashScreen";
 import LanguageScramble from "./LanguageScramble";
@@ -21,7 +21,7 @@ export default function RootLayout() {
       <LanguageProvider>
         <SplashScreen />
         <LanguageScramble />
-        <NoiseOverlay />
+        <Vignette />
         <CustomCursor />
         <Header />
         <main className="flex-1 flex flex-col relative z-10">

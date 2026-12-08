@@ -72,9 +72,9 @@ export default function About() {
           </div>
         </m.div>
 
-        <m.div variants={itemVariants} className="text-lg sm:text-xl md:text-2xl leading-relaxed font-light mb-6 md:mb-8 text-[var(--foreground)]">
-          {t("about.greeting")} <strong className="font-semibold text-[var(--primary)]">{t("about.nameHighlight")}</strong>{t("about.introRest")}
-        </m.div>
+        <m.p variants={itemVariants} className="text-lg sm:text-xl md:text-2xl leading-relaxed font-light mb-6 md:mb-8 text-[var(--foreground)]">
+          {t("about.greeting")} <strong className="font-semibold text-primary">{t("about.nameHighlight")}</strong>{t("about.introRest")}
+        </m.p>
 
         <m.div variants={itemVariants} className="text-base sm:text-lg md:text-xl leading-relaxed font-light mb-8 md:mb-12 opacity-85 space-y-4">
           <p>{t("about.p1")}</p>
@@ -94,19 +94,19 @@ export default function About() {
           <div className="space-y-6">
             {skillGroups.map((group) => (
               <div key={group.title}>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)] mb-3">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-primary mb-3">
                   {group.title}
                 </h3>
-                <div className="flex flex-wrap gap-2.5">
+                <ul className="flex flex-wrap gap-2.5">
                   {group.skills.map((skill) => (
-                    <span
+                    <li
                       key={skill}
-                      className="px-4 py-2 border border-[rgba(27,27,27,0.15)] bg-white/60 rounded-full text-xs sm:text-sm font-medium tracking-wide hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors cursor-default"
+                      className="px-4 py-2 border border-[rgba(27,27,27,0.15)] bg-white/60 rounded-full text-xs sm:text-sm font-medium tracking-wide hover:border-primary hover:text-primary transition-colors cursor-default"
                     >
                       {skill}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             ))}
           </div>
@@ -120,14 +120,14 @@ export default function About() {
           <div className="flex items-center gap-3">
             <Link
               to="/work"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--primary)] text-white text-sm font-semibold shadow-md hover:bg-[#0047d4] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary text-white text-sm font-semibold shadow-md hover:bg-primary-hover transition-colors"
             >
               <span>{t("about.ctaProjects")}</span>
-              <span>→</span>
+              <span aria-hidden>→</span>
             </Link>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[rgba(27,27,27,0.2)] text-[var(--foreground)] text-sm font-semibold hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[rgba(27,27,27,0.2)] text-[var(--foreground)] text-sm font-semibold hover:border-primary hover:text-primary transition-colors"
             >
               <span>{t("about.ctaContact")}</span>
             </Link>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { m, AnimatePresence } from "framer-motion";
 import { HambergerMenu, CloseSquare } from "iconsax-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -25,11 +25,12 @@ export default function Header() {
         <div className="flex items-center gap-4 pointer-events-auto">
           <Link
             to="/"
-            className="group flex items-center gap-3 px-3.5 py-2 md:px-4 md:py-2.5 rounded-2xl bg-black/25 backdrop-blur-xl backdrop-saturate-150 border border-white/15 shadow-[0_8px_32px_0_rgba(0,0,0,0.37),inset_0_1px_1px_0_rgba(255,255,255,0.2)] hover:bg-black/35 hover:border-white/25 hover:shadow-[0_8px_32px_0_rgba(0,0,0,0.45),inset_0_1px_1px_0_rgba(255,255,255,0.3)] transition-all duration-300"
+            className="group flex items-center gap-3 px-3.5 py-2 md:px-4 md:py-2.5 rounded-2xl glass-dark hover:bg-black/35 hover:border-white/25 hover:shadow-[0_8px_32px_0_rgba(0,0,0,0.45),inset_0_1px_1px_0_rgba(255,255,255,0.3)] transition-all duration-300"
           >
             <img
               src="/logo-kiq.webp"
-              alt="KIQ Logo"
+              // O nome ao lado já dá nome ao link; a logo é só decoração
+              alt=""
               width={240}
               height={240}
               fetchPriority="high"
@@ -48,8 +49,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setIsMenuOpen(true)}
-            // Mesmo fundo escuro do logo, para o ícone branco aparecer também nas páginas claras
-            className="p-1.5 rounded-xl bg-black/25 backdrop-blur-xl backdrop-saturate-150 border border-white/15 shadow-[0_8px_32px_0_rgba(0,0,0,0.37),inset_0_1px_1px_0_rgba(255,255,255,0.2)] hover:bg-black/35 hover:border-white/25 hover:scale-110 transition-[transform,background-color,border-color]"
+            className="p-1.5 rounded-xl glass-dark hover:bg-black/35 hover:border-white/25 hover:scale-110 transition-[transform,background-color,border-color]"
             aria-label={t("header.menuOpen")}
           >
             <HambergerMenu color="currentColor" size="28" variant="Bulk" className="text-white" />
@@ -73,7 +73,7 @@ export default function Header() {
                 className="hover:rotate-90 transition-transform duration-200"
                 aria-label={t("header.menuClose")}
               >
-                <CloseSquare color="currentColor" size="48" variant="Bulk" className="text-[var(--primary)]" />
+                <CloseSquare color="currentColor" size="48" variant="Bulk" className="text-primary" />
               </button>
             </div>
 
@@ -86,13 +86,15 @@ export default function Header() {
                   exit={{ y: 10, opacity: 0 }}
                   transition={{ delay: i * 0.05 + 0.1, duration: 0.25 }}
                 >
-                  <Link
+                  {/* NavLink marca a página atual com aria-current="page" */}
+                  <NavLink
                     to={link.href}
+                    end
                     onClick={() => setIsMenuOpen(false)}
-                    className="text-5xl md:text-8xl font-black tracking-tighter hover:text-opacity-70 transition-colors inline-block"
+                    className="text-5xl md:text-8xl font-black tracking-tighter hover:opacity-70 aria-[current=page]:text-primary transition-[color,opacity] inline-block"
                   >
                     {link.name}
-                  </Link>
+                  </NavLink>
                 </m.div>
               ))}
             </nav>
@@ -111,7 +113,7 @@ export default function Header() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:underline underline-offset-4 decoration-[var(--primary)]"
+                    className="hover:underline underline-offset-4 decoration-primary"
                   >
                     {label}
                   </a>

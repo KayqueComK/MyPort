@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import type { ContributionDay } from "@/components/ui/contribution-skyline";
+import type { ContributionDay } from "@/components/ui/ContributionSkyline";
 
 interface ContributionsApiResponse {
   contributions?: Array<{ date?: unknown; count?: unknown }>;
