@@ -8,14 +8,14 @@ const containerVariants = staggerContainer(0.08);
 const itemVariants = fadeUpItem();
 
 export default function About() {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
 
   usePageTitle(t("about.pageTitle"));
 
   const skillGroups = [
     {
       title: t("about.skillsCat1"),
-      skills: ["Node.js", language === "pt" ? "APIs REST" : "REST APIs", "SQL Server", "MySQL"],
+      skills: ["Node.js", t("about.skillRestApis"), "SQL Server", "MySQL"],
     },
     { title: t("about.skillsCat2"), skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "WebGL"] },
     { title: t("about.skillsCat3"), skills: ["Git", "GitHub", "Figma"] },

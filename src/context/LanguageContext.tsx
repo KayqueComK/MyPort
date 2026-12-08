@@ -51,6 +51,7 @@ const translations = {
       skillsCat1: "Back-end",
       skillsCat2: "Front-end",
       skillsCat3: "Ferramentas",
+      skillRestApis: "APIs REST",
       ctaQuestion: "Quer ver o resultado prático dessas habilidades?",
       ctaProjects: "Ver projetos",
       ctaContact: "Contato",
@@ -122,6 +123,33 @@ const translations = {
       downloadCvBtn: "↓ Baixar Currículo (PDF)",
       cvFileName: "Curriculo-Kayque-Alberto.pdf",
       githubActivity: "Atividade no GitHub",
+      githubUnavailable: "Não foi possível carregar a atividade do GitHub agora.",
+      githubUnavailableLink: "Ver no GitHub",
+      skyline: {
+        unit: "contribuição",
+        unitPlural: "contribuições",
+        inLastYear: "no último ano",
+        noActivityPrefix: "Sem ",
+        onDatePreposition: " em ",
+        yearTotal: "Total em 1 ano",
+        busiestDay: "Dia mais ativo",
+        longestStreak: "Maior sequência",
+        currentStreak: "Sequência atual",
+        dayUnit: "dia",
+        daysUnit: "dias",
+        chartViewGroup: "Visualização do gráfico",
+        view2d: "Mapa de calor 2D",
+        view3d: "Skyline 3D",
+        hint2d: "Passe o mouse em um dia · setas para explorar",
+        hint3d: "Arraste para girar · clique duplo para resetar",
+        less: "Menos",
+        more: "Mais",
+        level1: "Leve",
+        level2: "Moderada",
+        level3: "Alta",
+        level4: "Máxima",
+        highlightLevel: "Destacar dias: {level}",
+      },
     },
     notFound: {
       pageTitle: "Página não encontrada | Kayque Alberto",
@@ -170,6 +198,7 @@ const translations = {
       skillsCat1: "Back-end",
       skillsCat2: "Front-end",
       skillsCat3: "Tools",
+      skillRestApis: "REST APIs",
       ctaQuestion: "Want to see these skills in action?",
       ctaProjects: "View projects",
       ctaContact: "Contact",
@@ -241,6 +270,33 @@ const translations = {
       downloadCvBtn: "↓ Download Resume (PDF)",
       cvFileName: "Resume-Kayque-Alberto.pdf",
       githubActivity: "GitHub Activity",
+      githubUnavailable: "GitHub activity couldn't be loaded right now.",
+      githubUnavailableLink: "View on GitHub",
+      skyline: {
+        unit: "contribution",
+        unitPlural: "contributions",
+        inLastYear: "in the last year",
+        noActivityPrefix: "No ",
+        onDatePreposition: " on ",
+        yearTotal: "1 year total",
+        busiestDay: "Busiest day",
+        longestStreak: "Longest streak",
+        currentStreak: "Current streak",
+        dayUnit: "day",
+        daysUnit: "days",
+        chartViewGroup: "Chart view",
+        view2d: "Flat heat map",
+        view3d: "3D skyline",
+        hint2d: "Hover a day for details · arrow keys to explore",
+        hint3d: "Drag to orbit · double-click to reset",
+        less: "Less",
+        more: "More",
+        level1: "Light",
+        level2: "Moderate",
+        level3: "Heavy",
+        level4: "Heaviest",
+        highlightLevel: "Highlight {level} days",
+      },
     },
     notFound: {
       pageTitle: "Page not found | Kayque Alberto",
@@ -258,14 +314,11 @@ const LanguageContext = createContext<LanguageContextType>({
 });
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>("pt");
-
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "pt" || saved === "en") {
-      setLanguageState(saved);
-    }
-  }, []);
+  // Lê o idioma salvo já no primeiro render, para a página não nascer em PT e
+  // depois trocar (o que também dispararia a animação de embaralhar)
+  const [language, setLanguageState] = useState<Language>(() =>
+    localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "pt"
+  );
 
   // Mantém o atributo lang do <html> em dia, inclusive com o idioma restaurado
   useEffect(() => {

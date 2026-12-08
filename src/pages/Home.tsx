@@ -46,13 +46,13 @@ export default function Home() {
           className="max-w-5xl w-full text-center flex flex-col items-center"
         >
           <div className="flex flex-col gap-1.5 md:gap-2.5 mb-4 md:mb-6 pointer-events-auto items-center">
-            <m.h1 variants={itemVariants} className="text-sm sm:text-base md:text-xl lg:text-2xl font-bold tracking-tight text-white font-lulo">
+            <m.p variants={itemVariants} className="text-sm sm:text-base md:text-xl lg:text-2xl font-bold tracking-tight text-white font-lulo">
               {t("home.greeting")}
-            </m.h1>
+            </m.p>
             <m.h1 variants={itemVariants} className="text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-6xl font-bold tracking-tight text-white font-lulo leading-tight">
               <span>Kayque Alberto</span>
             </m.h1>
-            <m.h1 variants={itemVariants} className="flex flex-wrap justify-center items-baseline gap-x-2.5 gap-y-1.5 text-sm sm:text-base md:text-xl lg:text-2xl font-bold tracking-tight mt-1 md:mt-2 text-white font-lulo leading-snug">
+            <m.p variants={itemVariants} className="flex flex-wrap justify-center items-baseline gap-x-2.5 gap-y-1.5 text-sm sm:text-base md:text-xl lg:text-2xl font-bold tracking-tight mt-1 md:mt-2 text-white font-lulo leading-snug">
               <span>{t("home.welcome")}</span>
               <Link
                 to="/work"
@@ -60,7 +60,7 @@ export default function Home() {
               >
                 {t("home.portfolio")}
               </Link>
-            </m.h1>
+            </m.p>
           </div>
 
           <div className="flex flex-col gap-1 mb-5 md:mb-6 pointer-events-auto text-sm sm:text-base md:text-lg font-bold text-white/95 items-center px-2">

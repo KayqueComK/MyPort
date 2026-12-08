@@ -3,6 +3,7 @@ import { m, AnimatePresence, type Variants } from "framer-motion";
 import { Link } from "react-router-dom";
 import "./work.css";
 import { usePageTitle } from "@/lib/use-page-title";
+import { useMediaQuery } from "@/lib/use-media-query";
 import { useLanguage } from "@/context/LanguageContext";
 import { Flash, ArrowRight2, ArrowUp2, ArrowDown2 } from "iconsax-react";
 import { projects, localizeProject } from "@/data/projects";
@@ -32,6 +33,8 @@ export default function Work() {
   const { t } = useLanguage();
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [expandedMobileIndex, setExpandedMobileIndex] = useState<number | null>(0);
+  // Mesmo ponto de troca do `lg:` usado nas classes e no work.css
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
 
   usePageTitle(t("work.pageTitle"));
 
@@ -44,49 +47,6 @@ export default function Work() {
 
   return (
     <div className="work-page">
-      {/* ── Left Panel: Description (Desktop) ── */}
-      <div className="work-left-panel" aria-live="polite">
-        <AnimatePresence mode="wait">
-          <m.div
-            key={activeProject.id}
-            variants={descriptionVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            className="work-description-card"
-          >
-            {/* Header: Category & Badge */}
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-[11px] font-bold tracking-widest uppercase text-[var(--primary)] bg-blue-50/80 px-3 py-1 rounded-full border border-blue-200/50">
-                {activeProject.category}
-              </span>
-              {activeProject.featured && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-blue-600 to-[#0057FF] text-white rounded-full shadow-sm shadow-blue-500/30">
-                  <Flash color="currentColor" size="12" variant="Bold" className="text-white" aria-hidden />
-                  <span>{t("work.featuredBadge")}</span>
-                </span>
-              )}
-            </div>
-
-            <ProjectImage project={activeProject} />
-
-            <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--foreground)]">
-              {activeProject.title}
-            </h3>
-
-            <ProblemBox project={activeProject} />
-
-            <p className="text-xs sm:text-sm leading-relaxed opacity-80 text-[var(--foreground)]">
-              {activeProject.description}
-            </p>
-
-            <TagList project={activeProject} />
-            <DemoCredentials project={activeProject} />
-            <ActionButtons project={activeProject} />
-          </m.div>
-        </AnimatePresence>
-      </div>
-
       {/* ── Right Panel: Project List ── */}
       <m.div
         className="work-right-panel"
@@ -116,8 +76,10 @@ export default function Work() {
                   <button
                     type="button"
                     className={`work-list-item ${isSelected ? "is-active" : ""}`}
-                    aria-expanded={isMobileExpanded}
-                    aria-controls={panelId}
+                    // No desktop o botão só escolhe o projeto do card ao lado; no celular ele abre os detalhes abaixo
+                    aria-current={isDesktop && isSelected ? "true" : undefined}
+                    aria-expanded={isDesktop ? undefined : isMobileExpanded}
+                    aria-controls={isDesktop ? undefined : panelId}
                     onMouseEnter={() => setSelectedIndex(i)}
                     onFocus={() => setSelectedIndex(i)}
                     onClick={() => toggleMobileExpand(i)}
@@ -202,6 +164,49 @@ export default function Work() {
           </p>
         </m.div>
       </m.div>
+      {/* ── Left Panel: Description (Desktop) ──
+          Vem depois da lista no HTML para o <h1> ser o primeiro título; o CSS o põe na coluna da esquerda */}
+      <div className="work-left-panel">
+        <AnimatePresence mode="wait">
+          <m.div
+            key={activeProject.id}
+            variants={descriptionVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="work-description-card"
+          >
+            {/* Header: Category & Badge */}
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-[11px] font-bold tracking-widest uppercase text-[var(--primary)] bg-blue-50/80 px-3 py-1 rounded-full border border-blue-200/50">
+                {activeProject.category}
+              </span>
+              {activeProject.featured && (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-blue-600 to-[#0057FF] text-white rounded-full shadow-sm shadow-blue-500/30">
+                  <Flash color="currentColor" size="12" variant="Bold" className="text-white" aria-hidden />
+                  <span>{t("work.featuredBadge")}</span>
+                </span>
+              )}
+            </div>
+
+            <ProjectImage project={activeProject} />
+
+            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--foreground)]">
+              {activeProject.title}
+            </h2>
+
+            <ProblemBox project={activeProject} />
+
+            <p className="text-xs sm:text-sm leading-relaxed opacity-80 text-[var(--foreground)]">
+              {activeProject.description}
+            </p>
+
+            <TagList project={activeProject} />
+            <DemoCredentials project={activeProject} />
+            <ActionButtons project={activeProject} />
+          </m.div>
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

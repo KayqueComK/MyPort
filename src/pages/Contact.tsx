@@ -12,25 +12,35 @@ import type { ContributionSkylineLabels } from "@/components/ui/contribution-sky
 // O gráfico é o maior componente do site: só é baixado quando esta página abre
 const ContributionSkyline = lazy(() => import("@/components/ui/contribution-skyline"));
 
-const PT_SKYLINE_LABELS: Partial<ContributionSkylineLabels> = {
-  inLastYear: "no último ano",
-  noActivityPrefix: "Sem ",
-  onDatePreposition: " em ",
-  yearTotal: "Total em 1 ano",
-  busiestDay: "Dia mais ativo",
-  longestStreak: "Maior sequência",
-  currentStreak: "Sequência atual",
-  dayUnit: "dia",
-  daysUnit: "dias",
-  chartViewGroup: "Visualização do gráfico",
-  view2d: "Mapa de calor 2D",
-  view3d: "Skyline 3D",
-  hint2d: "Passe o mouse em um dia · setas para explorar",
-  hint3d: "Arraste para girar · clique duplo para resetar",
-  less: "Menos",
-  more: "Mais",
-  levels: ["Leve", "Moderada", "Alta", "Máxima"],
-};
+const SKYLINE_LABEL_KEYS = [
+  "inLastYear",
+  "noActivityPrefix",
+  "onDatePreposition",
+  "yearTotal",
+  "busiestDay",
+  "longestStreak",
+  "currentStreak",
+  "dayUnit",
+  "daysUnit",
+  "chartViewGroup",
+  "view2d",
+  "view3d",
+  "hint2d",
+  "hint3d",
+  "less",
+  "more",
+  "highlightLevel",
+] as const;
+
+/** Textos do gráfico no idioma atual, vindos de `contact.skyline` na LanguageContext. */
+function skylineLabels(t: (key: string) => string): ContributionSkylineLabels {
+  const text = (key: string) => t(`contact.skyline.${key}`);
+  const labels = Object.fromEntries(SKYLINE_LABEL_KEYS.map((key) => [key, text(key)])) as Omit<
+    ContributionSkylineLabels,
+    "levels"
+  >;
+  return { ...labels, levels: [text("level1"), text("level2"), text("level3"), text("level4")] };
+}
 
 const containerVariants = staggerContainer(0.08);
 const itemVariants = fadeUpItem();
@@ -162,22 +172,36 @@ export default function Contact() {
           </div>
           {/* Reserva a altura do gráfico enquanto ele e os dados carregam, para a página não pular */}
           <div className="min-h-[406px] sm:min-h-[303px]">
-            {!contributionsLoading && (
+            {/* Sem dados reais o gráfico não aparece: ele inventaria um ano de exemplo */}
+            {contributions ? (
               <Suspense fallback={null}>
                 <ContributionSkyline
                   data={contributions}
-                  endDate={contributions ? undefined : new Date().toISOString().slice(0, 10)}
                   defaultView="3d"
                   palette="github"
                   compact
                   maxHeight={185}
                   locale={language === "pt" ? "pt-BR" : "en-US"}
-                  unit={language === "pt" ? "contribuição" : "contribution"}
-                  unitPlural={language === "pt" ? "contribuições" : "contributions"}
-                  labels={language === "pt" ? PT_SKYLINE_LABELS : undefined}
+                  unit={t("contact.skyline.unit")}
+                  unitPlural={t("contact.skyline.unitPlural")}
+                  labels={skylineLabels(t)}
                   className="shadow-sm"
                 />
               </Suspense>
+            ) : (
+              !contributionsLoading && (
+                <p className="flex min-h-[inherit] flex-col items-center justify-center gap-2 rounded-xl border border-[rgba(27,27,27,0.12)] bg-white px-4 text-center text-sm text-[#6b6b6b] shadow-sm">
+                  <span>{t("contact.githubUnavailable")}</span>
+                  <a
+                    href={SOCIAL_LINKS.github.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[var(--primary)] underline underline-offset-4"
+                  >
+                    {t("contact.githubUnavailableLink")}
+                  </a>
+                </p>
+              )
             )}
           </div>
         </m.div>

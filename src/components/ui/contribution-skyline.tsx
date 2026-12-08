@@ -273,6 +273,8 @@ export interface ContributionSkylineLabels {
   less: string
   more: string
   levels: [string, string, string, string]
+  /** Rótulo dos quadrados da legenda; `{level}` vira o nome do nível. */
+  highlightLevel: string
 }
 
 const DEFAULT_LABELS: ContributionSkylineLabels = {
@@ -293,6 +295,7 @@ const DEFAULT_LABELS: ContributionSkylineLabels = {
   less: "Less",
   more: "More",
   levels: ["Light", "Moderate", "Heavy", "Heaviest"],
+  highlightLevel: "Highlight {level} days",
 }
 
 export interface ContributionSkylineProps {
@@ -1248,13 +1251,13 @@ export default function ContributionSkyline({
       }}
     >
       <header className={(compact ? "mb-2" : "mb-3") + " flex flex-wrap items-center justify-between gap-x-4 gap-y-2"}>
-        <h3 className={"m-0 font-normal leading-snug " + (compact ? "text-[13px]" : "text-[15px]")}>
+        <h2 className={"m-0 font-normal leading-snug " + (compact ? "text-[13px]" : "text-[15px]")}>
           {title ?? (
             <>
               <span className="font-semibold tabular-nums">{nf.format(stats.total)}</span> {noun(stats.total)} {lbl.inLastYear}
             </>
           )}
-        </h3>
+        </h2>
         {showToggle && (
           <div
             role="group"
@@ -1425,7 +1428,7 @@ export default function ContributionSkyline({
                 <button
                   key={i}
                   type="button"
-                  aria-label={"Highlight " + levelNames[i].toLowerCase() + " days"}
+                  aria-label={lbl.highlightLevel.replace("{level}", levelNames[i].toLowerCase())}
                   aria-pressed={legendLevel === i}
                   title={levelNames[i]}
                   onMouseEnter={() => setLegendLevel(i)}
