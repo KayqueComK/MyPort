@@ -34,6 +34,14 @@ export const projects: ProjectData[] = [
     image: "/projects/financely.webp",
   },
   {
+    id: "quadro",
+    featured: false,
+    tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL", "dnd-kit"],
+    link: "https://www.noquadro.com/",
+    // Repositório privado: sem botão de código
+    image: "/projects/quadro.webp",
+  },
+  {
     id: "imobgest",
     featured: false,
     tags: ["React", "Vite", "JavaScript", "Tailwind CSS", "Supabase", "PostgreSQL", "React Query"],

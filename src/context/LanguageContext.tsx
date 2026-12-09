@@ -78,6 +78,14 @@ const translations = {
           description:
             "Plataforma completa de gestão financeira desenvolvida com arquitetura robusta. Conta com autenticação de usuários, modelagem relacional via Prisma, gráficos analíticos interativos e containerização com Docker.",
         },
+        quadro: {
+          title: "Quadro - Kanban + Scrum",
+          category: "Full Stack / Produtividade",
+          problem:
+            "Tira o time de planilhas e conversas soltas: tarefas, papéis do Scrum e avisos ficam num só quadro, atualizado para todos em tempo real.",
+          description:
+            "Quadro de tarefas para equipes, com ambientes por time e papéis de Scrum Master, Product Owner e DEV aplicados no próprio banco com Row Level Security. Tem arrastar e soltar com mouse, toque e teclado, anexos privados, comentários, e-mail a cada ticket novo e um bot do Telegram com o histórico do time.",
+        },
         imobgest: {
           title: "ImobGest - Gestão de Imóveis",
           category: "Full Stack / Imobiliário",
@@ -232,6 +240,14 @@ const translations = {
             "Solves the lack of budget control by centralizing cash flow, monthly budgets, and smart real-time reports.",
           description:
             "Complete financial management platform built with robust architecture. Features user authentication, Prisma relational modeling, interactive charts, and Docker containerization.",
+        },
+        quadro: {
+          title: "Quadro - Kanban + Scrum",
+          category: "Full Stack / Productivity",
+          problem:
+            "Moves teams off scattered spreadsheets and chats: tasks, Scrum roles, and notifications live on one board that updates for everyone in real time.",
+          description:
+            "Task board for teams, with a workspace per team and Scrum Master, Product Owner, and DEV roles enforced in the database with Row Level Security. Features drag and drop by mouse, touch, and keyboard, private attachments, comments, an email for every new ticket, and a Telegram bot with the team's activity log.",
         },
         imobgest: {
           title: "ImobGest - Property Management",
