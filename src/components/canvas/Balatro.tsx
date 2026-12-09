@@ -106,6 +106,25 @@ void main() {
 }
 `;
 
+/**
+ * true quando o WebGL só existe via renderização por software (CPU).
+ * `failIfMajorPerformanceCaveat` faz o navegador recusar o contexto nesse caso.
+ */
+function isSoftwareWebGL(): boolean {
+  try {
+    const canvas = document.createElement("canvas");
+    const fast = canvas.getContext("webgl", { failIfMajorPerformanceCaveat: true });
+    if (!fast) return true;
+    // Alguns navegadores não recusam o contexto: confere o nome do renderizador.
+    const info = fast.getExtension("WEBGL_debug_renderer_info");
+    const name = info ? String(fast.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+    fast.getExtension("WEBGL_lose_context")?.loseContext();
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+  } catch {
+    return true;
+  }
+}
+
 interface BalatroPropTypes {
   spinRotation?: number;
   spinSpeed?: number;
@@ -144,18 +163,45 @@ export default function Balatro({
   useEffect(() => {
     if (!containerRef.current) return;
     const container = containerRef.current;
-    const renderer = new Renderer({
-      dpr: Math.min(window.devicePixelRatio, 1.5),
-      alpha: true,
-    });
+
+    // Sem aceleração de GPU (aceleração de hardware desligada, driver antigo,
+    // VM/área de trabalho remota) o navegador roda o WebGL na CPU. O shader em
+    // tela cheia derruba a página inteira para poucos FPS e trava as outras
+    // animações. Detectamos esse caso para começar já em baixa resolução.
+    const softwareGL = isSoftwareWebGL();
+
+    let renderer: Renderer;
+    try {
+      renderer = new Renderer({ dpr: 1, alpha: true });
+      if (!renderer.gl) throw new Error("WebGL indisponível");
+    } catch {
+      // Nenhum WebGL: mostra um fundo estático em CSS em vez de quebrar a página.
+      container.classList.add("balatro-fallback");
+      return () => container.classList.remove("balatro-fallback");
+    }
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
+
+    const MAX_DPR = Math.min(window.devicePixelRatio, 1.5);
+    const MIN_DPR = 0.15;
+    // Em modo software, limita a quantidade de pixels renderizados por quadro.
+    const SOFTWARE_PIXEL_BUDGET = 200_000;
+    let dpr = MAX_DPR;
 
     // eslint-disable-next-line prefer-const
     let program: Program;
 
     function resize() {
-      renderer.setSize(container.offsetWidth, container.offsetHeight);
+      const w = container.offsetWidth || 1;
+      const h = container.offsetHeight || 1;
+      if (softwareGL) {
+        dpr = Math.min(dpr, Math.max(MIN_DPR, Math.sqrt(SOFTWARE_PIXEL_BUDGET / (w * h))));
+      }
+      renderer.dpr = dpr;
+      renderer.setSize(w, h);
+      // O canvas pode ter resolução menor que a tela; o CSS o estica.
+      gl.canvas.style.width = "100%";
+      gl.canvas.style.height = "100%";
       if (program) {
         program.uniforms.iResolution.value = [
           gl.canvas.width,
@@ -197,17 +243,64 @@ export default function Balatro({
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+    // Resolução adaptativa: mede o tempo entre quadros e, se o computador não
+    // acompanhar, reduz a resolução interna do canvas até ficar fluido.
+    const SAMPLE_FRAMES = 20;
+    const SAMPLE_MS = 600; // avalia a cada 20 quadros ou 600 ms
+    const TARGET_FRAME_MS = 22; // ~45 FPS
+    const SLOW_FRAME_MS = 34; // abaixo de ~30 FPS
+    let lastTime = 0;
+    let frameCount = 0;
+    let frameTimeSum = 0;
+    let gaveUp = false;
+
+    function adapt(time: number) {
+      if (lastTime) {
+        const delta = time - lastTime;
+        // Ignora pausas longas (aba em segundo plano, etc.).
+        if (delta < 1000) {
+          frameTimeSum += delta;
+          frameCount++;
+        }
+      }
+      lastTime = time;
+      if (frameCount < 3 || (frameCount < SAMPLE_FRAMES && frameTimeSum < SAMPLE_MS)) return;
+      const avg = frameTimeSum / frameCount;
+      frameCount = 0;
+      frameTimeSum = 0;
+      if (avg <= SLOW_FRAME_MS) return;
+      if (dpr > MIN_DPR) {
+        // O custo é proporcional ao número de pixels (dpr²).
+        const scale = Math.min(0.8, Math.sqrt(TARGET_FRAME_MS / avg));
+        dpr = Math.max(MIN_DPR, dpr * scale);
+        resize();
+      } else {
+        // Nem em resolução mínima ficou fluido: para em um quadro estático
+        // para não travar o resto do site.
+        gaveUp = true;
+      }
+    }
+
     function update(time: number) {
       program.uniforms.iTime.value = time * 0.001;
       renderer.render({ scene: mesh });
+      adapt(time);
+      if (gaveUp) return;
       animationFrameId = requestAnimationFrame(update);
+    }
+
+    function isStatic() {
+      return reducedMotion.matches || gaveUp;
     }
 
     function start() {
       cancelAnimationFrame(animationFrameId);
-      if (reducedMotion.matches) {
+      lastTime = 0;
+      frameCount = 0;
+      frameTimeSum = 0;
+      if (isStatic()) {
         // Movimento reduzido: desenha apenas um quadro estático.
-        program.uniforms.iTime.value = 0;
+        if (reducedMotion.matches) program.uniforms.iTime.value = 0;
         renderer.render({ scene: mesh });
         return;
       }
@@ -223,7 +316,7 @@ export default function Balatro({
     }
 
     function redrawIfStatic() {
-      if (reducedMotion.matches) renderer.render({ scene: mesh });
+      if (isStatic()) renderer.render({ scene: mesh });
     }
 
     start();
