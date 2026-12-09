@@ -2,3 +2,11 @@
   width: 100%;
   height: 100%;
 }
+
+/* Navegador sem WebGL: fundo estático nas cores do shader. */
+.balatro-fallback {
+  background:
+    radial-gradient(ellipse at 30% 40%, #0057ff 0%, transparent 60%),
+    radial-gradient(ellipse at 75% 70%, #0040c0 0%, transparent 55%),
+    #1d1d1c;
+}
