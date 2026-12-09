@@ -1,25 +1,22 @@
-"use client";
-
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
+import { useLocation } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-const DURATION = 0.8; // segundos (mesmo padrão do TextScramble)
+const DURATION = 0.8; // segundos
 const SPEED = 0.03; // segundos por frame
 const STAGGER = 0.04; // atraso entre blocos de texto (apenas /work)
 const MAX_DELAY = 0.6; // atraso máximo do último bloco
 const ITEM_DURATION = 0.35; // duração de cada bloco (apenas /work)
 
 /**
- * Ao trocar o idioma (PT <-> EN), embaralha todas as letras visíveis da página
- * usando o mesmo algoritmo do componente TextScramble (ui/text-scramble.tsx),
- * aplicado diretamente nos nós de texto para cobrir toda a página sem
- * precisar envolver cada string traduzida.
+ * Ao trocar o idioma (PT <-> EN), embaralha todas as letras visíveis da página,
+ * agindo diretamente nos nós de texto para cobrir toda a página sem precisar
+ * envolver cada string traduzida.
  */
 export default function LanguageScramble() {
   const { language } = useLanguage();
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const previous = useRef(language);
   const cleanup = useRef<(() => void) | null>(null);
 
@@ -28,6 +25,8 @@ export default function LanguageScramble() {
     previous.current = language;
 
     cleanup.current?.();
+    // Com "reduzir movimento" o texto só troca, sem as letras piscando
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {

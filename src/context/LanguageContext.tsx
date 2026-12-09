@@ -1,17 +1,16 @@
-"use client";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+const STORAGE_KEY = "preferred_language";
 
 export type Language = "pt" | "en";
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  toggleLanguage: () => void;
   t: (key: string) => string;
 }
 
-export const translations = {
+const translations = {
   pt: {
     header: {
       home: "Início",
@@ -20,10 +19,14 @@ export const translations = {
       contact: "Contato",
       menuOpen: "Abrir menu",
       menuClose: "Fechar menu",
+      switchToPt: "Alterar para Português",
+      switchToEn: "Alterar para Inglês",
+    },
+    splash: {
+      loading: "Materializando formas...",
     },
     home: {
       greeting: "Olá, sou o",
-      name: "Kayque Alberto",
       welcome: "Seja bem-vindo ao meu",
       portfolio: "portfólio",
       role: "Desenvolvedor Web",
@@ -39,7 +42,7 @@ export const translations = {
       greeting: "Olá, eu sou o",
       nameHighlight: "Kayque Alberto",
       introRest:
-        ", tenho 21 anos e atualmente moro em Minas Gerais e sou apaixonado por Tecnologia.",
+        ", tenho 22 anos e atualmente moro em Minas Gerais e sou apaixonado por Tecnologia.",
       p1: "Estudo Sistemas de Informação na UNIVALE no meu dia a dia, escrevo consultas em SQL Server e valido a consistência de dados, além de fazer a ponte entre clientes e o time de desenvolvimento.",
       p2: "Meu projeto mais completo é o Financely, uma plataforma de gestão financeira com autenticação, banco de dados com Prisma, gráficos, cotações de mercado e exportação de relatórios. Também tenho um estudo de CRUD com APIs REST em Node.js, um dashboard Kanban com Pomodoro e este portfólio, onde exploro shaders e modelagem 3D na web.",
       p3: "Meu objetivo é atuar como desenvolvedor júnior, construindo sistemas bem estruturados, testados e documentados, que tornem o dia a dia das pessoas mais simples.",
@@ -48,6 +51,7 @@ export const translations = {
       skillsCat1: "Back-end",
       skillsCat2: "Front-end",
       skillsCat3: "Ferramentas",
+      skillRestApis: "APIs REST",
       ctaQuestion: "Quer ver o resultado prático dessas habilidades?",
       ctaProjects: "Ver projetos",
       ctaContact: "Contato",
@@ -61,6 +65,7 @@ export const translations = {
       liveProjectBtn: "Acessar Projeto",
       viewCodeBtn: "Ver Código",
       codeShortBtn: "Código",
+      tagsLabel: "Tecnologias",
       ctaQuestion: "Gostou dos projetos ou tem uma ideia em mente?",
       contactBtn: "Me contatar",
       footerCredits: "Projetado & codado por KIQ",
@@ -72,6 +77,22 @@ export const translations = {
             "Resolve a falta de controle orçamentário centralizando fluxo de caixa, orçamentos mensais e relatórios inteligentes em tempo real.",
           description:
             "Plataforma completa de gestão financeira desenvolvida com arquitetura robusta. Conta com autenticação de usuários, modelagem relacional via Prisma, gráficos analíticos interativos e containerização com Docker.",
+        },
+        quadro: {
+          title: "Quadro - Kanban + Scrum",
+          category: "Full Stack / Produtividade",
+          problem:
+            "Tira o time de planilhas e conversas soltas: tarefas, papéis do Scrum e avisos ficam num só quadro, atualizado para todos em tempo real.",
+          description:
+            "Quadro de tarefas para equipes, com ambientes por time e papéis de Scrum Master, Product Owner e DEV aplicados no próprio banco com Row Level Security. Tem arrastar e soltar com mouse, toque e teclado, anexos privados, comentários, e-mail a cada ticket novo e um bot do Telegram com o histórico do time.",
+        },
+        imobgest: {
+          title: "ImobGest - Gestão de Imóveis",
+          category: "Full Stack / Imobiliário",
+          problem:
+            "Substitui planilhas soltas e documentos separados ao centralizar imóveis, locações e pagamentos de aluguel para administradores e inquilinos.",
+          description:
+            "Plataforma de gestão de imóveis e locações com dois perfis de acesso: o administrador tem dashboard e cadastros completos, e o inquilino acompanha seus contratos e vencimentos. As permissões ficam protegidas no próprio banco com Row Level Security do Supabase.",
         },
         voxclamantis: {
           title: "Vox Clamantis - Teologia & Tradição Católica",
@@ -103,7 +124,7 @@ export const translations = {
           problem:
             "Une design expressivo e engenharia criativa com renderização WebGL em tempo real sem prejudicar performance.",
           description:
-            "Portfólio pessoal construído com Next.js (Turbopack) e um fundo animado com shaders WebGL via OGL. Transições fluidas com Framer Motion, cursor customizado e identidade visual autoral.",
+            "Portfólio pessoal construído com React e Vite e um fundo animado com shaders WebGL via OGL. Transições fluidas com Framer Motion, cursor customizado e identidade visual autoral.",
         },
       },
     },
@@ -118,6 +139,39 @@ export const translations = {
       downloadCvBtn: "↓ Baixar Currículo (PDF)",
       cvFileName: "Curriculo-Kayque-Alberto.pdf",
       githubActivity: "Atividade no GitHub",
+      githubUnavailable: "Não foi possível carregar a atividade do GitHub agora.",
+      githubUnavailableLink: "Ver no GitHub",
+      skyline: {
+        unit: "contribuição",
+        unitPlural: "contribuições",
+        inLastYear: "no último ano",
+        noActivityPrefix: "Sem ",
+        onDatePreposition: " em ",
+        yearTotal: "Total em 1 ano",
+        busiestDay: "Dia mais ativo",
+        longestStreak: "Maior sequência",
+        currentStreak: "Sequência atual",
+        dayUnit: "dia",
+        daysUnit: "dias",
+        chartViewGroup: "Visualização do gráfico",
+        view2d: "Mapa de calor 2D",
+        view3d: "Skyline 3D",
+        hint2d: "Passe o mouse em um dia · setas para explorar",
+        hint3d: "Arraste para girar · clique duplo para resetar",
+        less: "Menos",
+        more: "Mais",
+        level1: "Leve",
+        level2: "Moderada",
+        level3: "Alta",
+        level4: "Máxima",
+        highlightLevel: "Destacar dias: {level}",
+      },
+    },
+    notFound: {
+      pageTitle: "Página não encontrada | Kayque Alberto",
+      title: "Página não encontrada.",
+      description: "Este endereço não existe ou mudou de lugar.",
+      backHome: "Voltar ao início",
     },
   },
   en: {
@@ -128,10 +182,14 @@ export const translations = {
       contact: "Contact",
       menuOpen: "Open menu",
       menuClose: "Close menu",
+      switchToPt: "Switch to Portuguese",
+      switchToEn: "Switch to English",
+    },
+    splash: {
+      loading: "Materializing shapes...",
     },
     home: {
       greeting: "Hello, I am",
-      name: "Kayque Alberto",
       welcome: "Welcome to my",
       portfolio: "portfolio",
       role: "Web Developer",
@@ -147,26 +205,16 @@ export const translations = {
       greeting: "Hello, I'm",
       nameHighlight: "Kayque Alberto",
       introRest:
-        ", a web developer from Governador Valadares, MG (Brazil). I am studying Information Systems at UNIVALE and work as an ERP Support Technician at Softek, where I troubleshoot incidents, write SQL Server queries, validate data consistency, and bridge the gap between clients and the development team.",
-      p1: "In day-to-day coding, I work with JavaScript, TypeScript, and Node.js, building RESTful APIs and interfaces with React and Next.js. I love understanding the entire system: from the database and business logic to what the user sees on screen.",
+        ", I'm 22 years old, I currently live in Minas Gerais (Brazil), and I'm passionate about technology.",
+      p1: "I study Information Systems at UNIVALE. Day to day, I write SQL Server queries and validate data consistency, and I bridge the gap between clients and the development team.",
       p2: "My most comprehensive project is Financely, a financial management platform with user authentication, a Prisma-backed database, interactive charts, market quotes, and report exports. I also have a REST API CRUD study in Node.js, a Kanban dashboard with Pomodoro, and this portfolio, where I explore web shaders and 3D modeling.",
       p3: "My goal is to work as a junior developer, building well-structured, tested, and documented software that simplifies people's everyday lives.",
       p4: "Outside of code, I am a musician (acoustic guitar, electric guitar, cajón, and cavaquinho) and a long-time volunteer at Fraternidade O Caminho and Comunidade Missionária Católica Ágape (Lolek group)—experiences that taught me active listening, resilience, and teamwork.",
-      experienceTitle: "Experience",
-      exp1Role: "ERP Support Technician",
-      exp1Company: "Softek Automação",
-      exp1Period: "May 2026 – Present",
-      exp1Desc:
-        "Troubleshooting ERP incidents, writing SQL Server queries, validating data consistency, and directly collaborating with the engineering team.",
-      exp2Role: "Consultative Sales Representative",
-      exp2Company: "Livraria João Paulo II",
-      exp2Period: "Sep 2025 – Mar 2026",
-      exp2Desc:
-        "Consultative customer service, CRM lead management, and client communication, building strong active listening and teamwork skills.",
       skillsTitle: "Skills & Technologies",
       skillsCat1: "Back-end",
       skillsCat2: "Front-end",
       skillsCat3: "Tools",
+      skillRestApis: "REST APIs",
       ctaQuestion: "Want to see these skills in action?",
       ctaProjects: "View projects",
       ctaContact: "Contact",
@@ -180,6 +228,7 @@ export const translations = {
       liveProjectBtn: "Live Project",
       viewCodeBtn: "View Code",
       codeShortBtn: "Code",
+      tagsLabel: "Technologies",
       ctaQuestion: "Liked the projects or have an idea in mind?",
       contactBtn: "Get in touch",
       footerCredits: "Designed & coded by KIQ",
@@ -191,6 +240,22 @@ export const translations = {
             "Solves the lack of budget control by centralizing cash flow, monthly budgets, and smart real-time reports.",
           description:
             "Complete financial management platform built with robust architecture. Features user authentication, Prisma relational modeling, interactive charts, and Docker containerization.",
+        },
+        quadro: {
+          title: "Quadro - Kanban + Scrum",
+          category: "Full Stack / Productivity",
+          problem:
+            "Moves teams off scattered spreadsheets and chats: tasks, Scrum roles, and notifications live on one board that updates for everyone in real time.",
+          description:
+            "Task board for teams, with a workspace per team and Scrum Master, Product Owner, and DEV roles enforced in the database with Row Level Security. Features drag and drop by mouse, touch, and keyboard, private attachments, comments, an email for every new ticket, and a Telegram bot with the team's activity log.",
+        },
+        imobgest: {
+          title: "ImobGest - Property Management",
+          category: "Full Stack / Real Estate",
+          problem:
+            "Replaces scattered spreadsheets and separate documents by centralizing properties, leases, and rent payments for administrators and tenants.",
+          description:
+            "Property and lease management platform with two access roles: administrators get a dashboard and full record management, while tenants follow their contracts and due dates. Permissions are enforced in the database itself with Supabase Row Level Security.",
         },
         voxclamantis: {
           title: "Vox Clamantis - Theology & Catholic Tradition",
@@ -222,7 +287,7 @@ export const translations = {
           problem:
             "Blends expressive design and creative engineering with real-time WebGL rendering without sacrificing performance.",
           description:
-            "Personal portfolio built with Next.js (Turbopack) and an animated WebGL shader background via OGL. Features fluid Framer Motion transitions, custom cursor, and signature identity.",
+            "Personal portfolio built with React and Vite and an animated WebGL shader background via OGL. Features fluid Framer Motion transitions, custom cursor, and signature identity.",
         },
       },
     },
@@ -237,52 +302,86 @@ export const translations = {
       downloadCvBtn: "↓ Download Resume (PDF)",
       cvFileName: "Resume-Kayque-Alberto.pdf",
       githubActivity: "GitHub Activity",
+      githubUnavailable: "GitHub activity couldn't be loaded right now.",
+      githubUnavailableLink: "View on GitHub",
+      skyline: {
+        unit: "contribution",
+        unitPlural: "contributions",
+        inLastYear: "in the last year",
+        noActivityPrefix: "No ",
+        onDatePreposition: " on ",
+        yearTotal: "1 year total",
+        busiestDay: "Busiest day",
+        longestStreak: "Longest streak",
+        currentStreak: "Current streak",
+        dayUnit: "day",
+        daysUnit: "days",
+        chartViewGroup: "Chart view",
+        view2d: "Flat heat map",
+        view3d: "3D skyline",
+        hint2d: "Hover a day for details · arrow keys to explore",
+        hint3d: "Drag to orbit · double-click to reset",
+        less: "Less",
+        more: "More",
+        level1: "Light",
+        level2: "Moderate",
+        level3: "Heavy",
+        level4: "Heaviest",
+        highlightLevel: "Highlight {level} days",
+      },
+    },
+    notFound: {
+      pageTitle: "Page not found | Kayque Alberto",
+      title: "Page not found.",
+      description: "This address doesn't exist or has moved.",
+      backHome: "Back to home",
     },
   },
 };
 
 const LanguageContext = createContext<LanguageContextType>({
   language: "pt",
-  setLanguage: () => { },
-  toggleLanguage: () => { },
-  t: () => "",
+  setLanguage: () => {},
+  t: (key) => key,
 });
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>("pt");
+  // Lê o idioma salvo já no primeiro render, para a página não nascer em PT e
+  // depois trocar (o que também dispararia a animação de embaralhar)
+  const [language, setLanguageState] = useState<Language>(() =>
+    localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "pt"
+  );
 
+  // Mantém o atributo lang do <html> em dia, inclusive com o idioma restaurado
   useEffect(() => {
-    const saved = localStorage.getItem("preferred_language") as Language | null;
-    if (saved === "pt" || saved === "en") {
-      setLanguageState(saved);
-    }
+    document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+  }, [language]);
+
+  const setLanguage = useCallback((lang: Language) => {
+    setLanguageState(lang);
+    localStorage.setItem(STORAGE_KEY, lang);
   }, []);
 
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    localStorage.setItem("preferred_language", lang);
-    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
-  };
-
-  const toggleLanguage = () => {
-    setLanguage(language === "pt" ? "en" : "pt");
-  };
-
-  const t = (path: string): string => {
-    const keys = path.split(".");
-    let current: unknown = translations[language];
-    for (const key of keys) {
-      if (current && typeof current === "object" && key in current) {
-        current = (current as Record<string, unknown>)[key];
-      } else {
-        return path;
+  /** Devolve o texto da chave no idioma atual, ou a própria chave se ela não existir. */
+  const t = useCallback(
+    (path: string): string => {
+      let current: unknown = translations[language];
+      for (const key of path.split(".")) {
+        if (current && typeof current === "object" && key in current) {
+          current = (current as Record<string, unknown>)[key];
+        } else {
+          return path;
+        }
       }
-    }
-    return typeof current === "string" ? current : path;
-  };
+      return typeof current === "string" ? current : path;
+    },
+    [language]
+  );
+
+  const value = useMemo(() => ({ language, setLanguage, t }), [language, setLanguage, t]);
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage, t }}>
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );

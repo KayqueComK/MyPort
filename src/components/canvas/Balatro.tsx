@@ -1,5 +1,3 @@
-"use client";
-
 import { Renderer, Program, Mesh, Triangle } from "ogl";
 import { useEffect, useRef } from "react";
 
@@ -58,8 +56,13 @@ uniform vec2 uMouse;
 varying vec2 vUv;
 
 vec4 effect(vec2 screenSize, vec2 screen_coords) {
-    float pixel_size = length(screenSize.xy) / uPixelFilter;
-    vec2 uv = (floor(screen_coords.xy * (1.0 / pixel_size)) * pixel_size - 0.5 * screenSize.xy) / length(screenSize.xy) - uOffset;
+    // uPixelFilter <= 0 desliga o efeito pixelado: cada pixel da tela é calculado
+    vec2 coords = screen_coords.xy;
+    if (uPixelFilter > 0.0) {
+        float pixel_size = length(screenSize.xy) / uPixelFilter;
+        coords = floor(coords / pixel_size) * pixel_size;
+    }
+    vec2 uv = (coords - 0.5 * screenSize.xy) / length(screenSize.xy) - uOffset;
     float uv_len = length(uv);
     
     float speed = (uSpinRotation * uSpinEase * 0.2);
@@ -123,6 +126,15 @@ interface BalatroPropTypes {
 }
 
 const DEFAULT_OFFSET: [number, number] = [0.0, 0.0];
+// Teto de pixels desenhados por quadro (~4K): nítido em telas de alta densidade
+// sem pesar em monitores muito grandes
+const MAX_RENDER_PIXELS = 3840 * 2160;
+
+function renderDpr(container: HTMLElement) {
+  const cssPixels = Math.max(1, container.offsetWidth * container.offsetHeight);
+  const budgetDpr = Math.sqrt(MAX_RENDER_PIXELS / cssPixels);
+  return Math.max(1, Math.min(window.devicePixelRatio, 2, budgetDpr));
+}
 
 export default function Balatro({
   spinRotation = -0.5,
@@ -144,10 +156,7 @@ export default function Balatro({
   useEffect(() => {
     if (!containerRef.current) return;
     const container = containerRef.current;
-    const renderer = new Renderer({
-      dpr: Math.min(window.devicePixelRatio, 1.5),
-      alpha: true,
-    });
+    const renderer = new Renderer({ dpr: renderDpr(container), alpha: true });
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
 
@@ -155,6 +164,7 @@ export default function Balatro({
     let program: Program;
 
     function resize() {
+      renderer.dpr = renderDpr(container);
       renderer.setSize(container.offsetWidth, container.offsetHeight);
       if (program) {
         program.uniforms.iResolution.value = [
